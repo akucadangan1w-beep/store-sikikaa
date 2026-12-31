@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liat Spek - STORE PABJI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styling khusus halaman spek & galeri */
+        .spek-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .spek-title {
+            color: #f2a900;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .spek-desc {
+            color: #c5c6c7;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        /* Bar Pencarian & Tombol Referensi */
+        .toolbar-spek {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 780px;
+            margin-bottom: 28px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #161b2e;
+            border: 2px solid rgba(242, 169, 0, 0.55);
+            border-radius: 8px;
+            overflow: hidden;
+            flex: 1 1 280px;
+            max-width: 420px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: #f2a900;
+            box-shadow: 0 0 14px rgba(242, 169, 0, 0.35);
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            padding: 12px 14px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #8f96a8;
+        }
+
+        .btn-cari {
+            background-color: #f2a900;
+            color: #0b0c10;
+            border: none;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+
+        .btn-cari:hover {
+            background-color: #ffc52c;
+        }
+
+        .btn-ref {
+            background-color: #1f2833;
+            color: #f2a900;
+            border: 2px solid #f2a900;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-ref:hover {
+            background-color: #f2a900;
+            color: #0b0c10;
+            transform: translateY(-2px);
+            box-shadow: 0 0 14px rgba(242, 169, 0, 0.45);
+        }
+
+        .filter-status {
+            font-size: 13px;
+            color: #f2a900;
+            margin-bottom: 16px;
+            min-height: 20px;
+        }
+
+        /* Kartu Foto Spek */
+        .spek-card {
+            background-color: #161b2e;
+            border: 2px solid rgba(242, 169, 0, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .spek-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(242, 169, 0, 0.25);
+        }
+
+        .spek-card.hidden {
+            display: none;
+        }
+
+        .img-preview-box {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .img-preview-box img {
+            width: 100%;
+            display: block;
+            margin: 0;
+            border: none;
+            box-shadow: none;
+            transition: transform 0.4s ease;
+        }
+
+        .img-preview-box:hover img {
+            transform: scale(1.06);
+        }
+
+        .badge-foto {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(11, 12, 16, 0.85);
+            color: #f2a900;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid #f2a900;
+        }
+
+        .spek-price {
+            color: #f2a900;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+
+        .hint-text {
+            font-size: 13px;
+            color: #c5c6c7;
+        }
+
+        /* Modal / Lightbox & Referensi */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.92);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 85%;
+            max-height: 75vh;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 10px;
+            border: 2px solid #f2a900;
+            box-shadow: 0 0 25px rgba(242, 169, 0, 0.4);
+            animation: zoomIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f2a900;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.2);
+            color: #ffffff;
+        }
+
+        .nav-btn {
+            background-color: rgba(242, 169, 0, 0.2);
+            color: #f2a900;
+            border: 2px solid #f2a900;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 12px 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .nav-btn:hover {
+            background-color: #f2a900;
+            color: #0b0c10;
+            transform: scale(1.1);
+        }
+
+        .modal-counter {
+            color: #ffffff;
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .ref-box {
+            background-color: #161b2e;
+            border: 2px solid #f2a900;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+            text-align: left;
+            box-shadow: 0 0 25px rgba(242, 169, 0, 0.35);
+            animation: zoomIn 0.28s ease;
+        }
+
+        .ref-box h2 {
+            color: #f2a900;
+            text-align: center;
+            margin-bottom: 16px;
+            font-size: 22px;
+        }
+
+        .ref-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #f2a900;
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .ref-item:hover {
+            background-color: rgba(242, 169, 0, 0.14);
+            transform: translateX(3px);
+        }
+
+        .ref-item h4 {
+            color: #ffffff;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .ref-item p {
+            color: #c5c6c7;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.75); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container-navbar">
+        <div class="logo-brand">STORE <span>PABJI</span></div>
+        <ul class="ul-navbar">
+            <li class="li-navbar"><a href="index.html" class="a-navbar">KEMBALI KE HOME</a></li>
+        </ul>
+    </div>
+
+    <!-- KONTEN SPEK -->
+    <div class="spek-wrapper">
+        <h1 class="spek-title">DAFTAR SPEK AKUN</h1>
+        <p class="spek-desc">
+            Sultan Tier Conqueror • Senjata Upgrade Full Max • Skin M416 Glacier<br>
+            Harga: Rp 1.500.000 (Nego tipis)
+        </p>
+
+        <!-- BAR CARI & TOMBOL REFERENSI -->
+        <div class="toolbar-spek">
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="inputCari"
+                    class="search-input"
+                    placeholder="Cari spek (misal: glacier, conqueror, 1.500)..."
+                    onkeydown="if(event.key==='Enter') cariSpek()"
+                >
+                <button type="button" class="btn-cari" onclick="cariSpek()">CARI</button>
+            </div>
+            <button type="button" class="btn-ref" onclick="bukaModal('modalRefSpek')">REFERENSI SPEK</button>
+            <button type="button" class="btn-ref" onclick="bukaModal('modalRefHarga')">REFERENSI HARGA</button>
+        </div>
+
+        <div id="statusCari" class="filter-status"></div>
+
+        <!-- Kartu 1 Spek dengan Banyak Foto -->
+        <div id="kartuSpek" class="spek-card" data-keywords="sultan tier conqueror senjata upgrade full max skin m416 glacier 1500000 1.500.000 nego">
+            <div class="img-preview-box" onclick="bukaGaleri(0)">
+                <img src="pubg bang" alt="Spek Akun 1">
+                <div class="badge-foto">📷 Klik untuk lihat 3 foto</div>
+            </div>
+            <div class="spek-price">Rp 1.500.000</div>
+            <p class="hint-text">Klik foto di atas untuk melihat detail profil, senjata, &amp; outfit</p>
+        </div>
+    </div>
+
+    <!-- POPUP / LIGHTBOX GALERI -->
+    <div id="galeriModal" class="modal">
+        <span class="close-btn" onclick="tutupGaleri()">&times;</span>
+        <div class="modal-content-box">
+            <button type="button" class="nav-btn" onclick="gantiFoto(-1)">&#10094;</button>
+            <img id="fotoBesar" class="modal-img" src="" alt="Detail Spek">
+            <button type="button" class="nav-btn" onclick="gantiFoto(1)">&#10095;</button>
+        </div>
+        <div id="infoFoto" class="modal-counter">1 / 3</div>
+    </div>
+
+    <!-- POPUP REFERENSI SPEK -->
+    <div id="modalRefSpek" class="modal" onclick="tutupModalLuar(event, 'modalRefSpek')">
+        <span class="close-btn" onclick="tutupModal('modalRefSpek')">&times;</span>
+        <div class="ref-box">
+            <h2>REFERENSI SPEK POPULER</h2>
+            <div class="ref-item" onclick="pakaiReferensi('conqueror')">
+                <h4>Conqueror &amp; Glacier</h4>
+                <p>Klik untuk filter spek dengan tag Conqueror / M416 Glacier.</p>
+            </div>
+            <div class="ref-item" onclick="pakaiReferensi('upgrade')">
+                <h4>Senjata Upgrade</h4>
+                <p>Klik untuk filter spek senjata upgrade / kill message.</p>
+            </div>
+            <div class="ref-item" onclick="pakaiReferensi('')">
+                <h4>Reset Pencarian</h4>
+                <p>Tampilkan kembali semua spek yang tersedia.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP REFERENSI HARGA -->
+    <div id="modalRefHarga" class="modal" onclick="tutupModalLuar(event, 'modalRefHarga')">
+        <span class="close-btn" onclick="tutupModal('modalRefHarga')">&times;</span>
+        <div class="ref-box">
+            <h2>REFERENSI HARGA PASARAN</h2>
+            <div class="ref-item" onclick="pakaiReferensi('1.500.000')">
+                <h4>Rp 1.200.000 – Rp 3.000.000+</h4>
+                <p>Akun Sultan: senjata upgrade max, X-Suit, atau koleksi kendaraan.</p>
+            </div>
+            <div class="ref-item" onclick="pakaiReferensi('mid')">
+                <h4>Rp 500.000 – Rp 950.000</h4>
+                <p>Akun Mid-Tier: beberapa senjata Lv.4 &amp; outfit Mythic.</p>
+            </div>
+            <div class="ref-item" onclick="pakaiReferensi('pelajar')">
+                <h4>Rp 150.000 – Rp 350.000</h4>
+                <p>Akun Pelajar: Royal Pass aktif, cocok untuk pemula.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="partner-navbar">
+        <a href="index.html">STORE PABJI</a>
+    </div>
+
+    <!-- SCRIPT GALERI, CARI & REFERENSI -->
+    <script>
+        const daftarFoto = [
+            "pubg bang",
+            "spek2.jpg",
+            "spek3.jpg"
+        ];
+
+        const keteranganFoto = [
+            "Foto 1/3 - Profil & Tier Akun",
+            "Foto 2/3 - Koleksi Senjata Upgrade",
+            "Foto 3/3 - Setelan Mythic & Kendaraan"
+        ];
+
+        let indexSekarang = 0;
+        const modal = document.getElementById("galeriModal");
+        const fotoBesar = document.getElementById("fotoBesar");
+        const infoFoto = document.getElementById("infoFoto");
+
+        function bukaGaleri(index) {
+            indexSekarang = index;
+            tampilkanFoto();
+            modal.classList.add("show");
+        }
+
+        function tutupGaleri() {
+            modal.classList.remove("show");
+        }
+
+        function gantiFoto(arah) {
+            indexSekarang += arah;
+            if (indexSekarang >= daftarFoto.length) {
+                indexSekarang = 0;
+            } else if (indexSekarang < 0) {
+                indexSekarang = daftarFoto.length - 1;
+            }
+
+            fotoBesar.style.animation = "none";
+            void fotoBesar.offsetWidth;
+            fotoBesar.style.animation = "zoomIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+
+            tampilkanFoto();
+        }
+
+        function tampilkanFoto() {
+            fotoBesar.src = daftarFoto[indexSekarang];
+            infoFoto.textContent = keteranganFoto[indexSekarang];
+        }
+
+        modal.addEventListener("click", function(e) {
+            if (e.target === modal) {
+                tutupGaleri();
+            }
+        });
+
+        function bukaModal(id) {
+            document.getElementById(id).classList.add("show");
+        }
+
+        function tutupModal(id) {
+            document.getElementById(id).classList.remove("show");
+        }
+
+        function tutupModalLuar(e, id) {
+            if (e.target.id === id) {
+                tutupModal(id);
+            }
+        }
+
+        function cariSpek() {
+            const input = document.getElementById("inputCari");
+            const status = document.getElementById("statusCari");
+            const kartu = document.getElementById("kartuSpek");
+            const query = input.value.trim().toLowerCase();
+            const keywords = (kartu.getAttribute("data-keywords") || "").toLowerCase();
+
+            if (!query) {
+                kartu.classList.remove("hidden");
+                status.textContent = "";
+                return;
+            }
+
+            const cocok = keywords.includes(query);
+            kartu.classList.toggle("hidden", !cocok);
+            status.textContent = cocok
+                ? `Menampilkan hasil untuk "${input.value.trim()}"`
+                : `Tidak ada spek yang cocok dengan "${input.value.trim()}"`;
+        }
+
+        function pakaiReferensi(kataKunci) {
+            document.getElementById("inputCari").value = kataKunci;
+            tutupModal("modalRefSpek");
+            tutupModal("modalRefHarga");
+            cariSpek();
+        }
+    </script>
+
+</body>
+</html>
