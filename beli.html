@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beli Akun - STORE PABJI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .beli-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 38px 20px 68px;
+        }
+
+        .beli-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .beli-badge-top {
+            display: inline-block;
+            background-color: rgba(242, 169, 0, 0.14);
+            color: #f2a900;
+            border: 1px solid #f2a900;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+        }
+
+        .beli-title {
+            color: #f2a900;
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .beli-subtitle {
+            color: #c5c6c7;
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Bar Filter, Cari & Urutkan */
+        .beli-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 26px 0 28px;
+        }
+
+        .filter-btn {
+            background-color: #161b2e;
+            color: #f2a900;
+            border: 1px solid rgba(242, 169, 0, 0.55);
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #f2a900;
+            color: #0b0c10;
+        }
+
+        .beli-search,
+        .beli-sort {
+            background-color: #161b2e;
+            color: #ffffff;
+            border: 1px solid rgba(242, 169, 0, 0.55);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .beli-search {
+            min-width: 230px;
+        }
+
+        .beli-search:focus,
+        .beli-sort:focus {
+            border-color: #f2a900;
+            box-shadow: 0 0 12px rgba(242, 169, 0, 0.28);
+        }
+
+        /* Grid Katalog Akun */
+        .beli-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+
+        .beli-card {
+            background-color: #161b2e;
+            border: 1px solid rgba(242, 169, 0, 0.45);
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .beli-card:hover {
+            transform: translateY(-6px);
+            border-color: #f2a900;
+            box-shadow: 0 12px 28px rgba(242, 169, 0, 0.22);
+        }
+
+        .beli-card.hidden {
+            display: none;
+        }
+
+        .card-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .beli-badge {
+            background-color: #f2a900;
+            color: #0b0c10;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .beli-badge.hot {
+            background-color: #ff4757;
+            color: #ffffff;
+        }
+
+        .stok-pill {
+            font-size: 11px;
+            font-weight: 800;
+            color: #34e075;
+            background-color: rgba(52, 224, 117, 0.12);
+            border: 1px solid rgba(52, 224, 117, 0.45);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .beli-card h2 {
+            color: #ffffff;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .kode-akun {
+            color: #8f96a8;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        .beli-list {
+            list-style: none;
+            color: #dce0e8;
+            font-size: 14px;
+            line-height: 1.85;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .beli-price-box {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 14px;
+            margin-bottom: 14px;
+        }
+
+        .beli-old-price {
+            color: #8f96a8;
+            font-size: 13px;
+            text-decoration: line-through;
+        }
+
+        .beli-price {
+            color: #f2a900;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .beli-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-order {
+            flex: 1;
+            background-color: #f2a900;
+            color: #0b0c10;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-order:hover {
+            background-color: #ffc52c;
+        }
+
+        .btn-detail-spek {
+            background-color: transparent;
+            color: #f2a900;
+            border: 1px solid #f2a900;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-detail-spek:hover {
+            background-color: rgba(242, 169, 0, 0.14);
+        }
+
+        .beli-empty {
+            text-align: center;
+            color: #c5c6c7;
+            padding: 28px;
+            background-color: #161b2e;
+            border: 1px dashed rgba(242, 169, 0, 0.45);
+            border-radius: 12px;
+            margin-bottom: 28px;
+        }
+
+        /* Info Pembayaran & Alur Transaksi */
+        .info-panels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .info-box {
+            background-color: #161b2e;
+            border: 1px solid rgba(242, 169, 0, 0.35);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .info-box h3 {
+            color: #f2a900;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .payment-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .pay-tag {
+            background-color: #0e1322;
+            border: 1px solid rgba(242, 169, 0, 0.45);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .info-box p,
+        .info-box li {
+            color: #dce0e8;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        .info-box ul {
+            list-style: none;
+        }
+
+        /* Modal Checkout ke WhatsApp */
+        .modal-order {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-order.show {
+            display: flex;
+        }
+
+        .order-dialog {
+            background-color: #161b2e;
+            border: 2px solid #f2a900;
+            border-radius: 14px;
+            padding: 24px;
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+            box-shadow: 0 0 28px rgba(242, 169, 0, 0.35);
+        }
+
+        .order-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            color: #f2a900;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .order-dialog h3 {
+            color: #f2a900;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .order-summary {
+            background-color: #0e1322;
+            border-left: 3px solid #f2a900;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin: 12px 0 16px;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .order-field {
+            margin-bottom: 12px;
+        }
+
+        .order-field label {
+            display: block;
+            color: #f2a900;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .order-field input,
+        .order-field select {
+            width: 100%;
+            background-color: #0e1322;
+            color: #ffffff;
+            border: 1px solid rgba(242, 169, 0, 0.5);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .btn-kirim-wa {
+            width: 100%;
+            background-color: #25d366;
+            color: #0b0c10;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-kirim-wa:hover {
+            background-color: #34e075;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container-navbar">
+        <div class="logo-brand">STORE <span>PABJI</span></div>
+        <ul class="ul-navbar">
+            <li class="li-navbar"><a href="index.html" class="a-navbar">HOME</a></li>
+            <li class="li-navbar"><a href="spek.html" class="a-navbar">LIAT SPEK</a></li>
+            <li class="li-navbar"><a href="jual.html" class="a-navbar">JUAL AKUN</a></li>
+        </ul>
+    </div>
+
+    <!-- KONTEN BELI AKUN -->
+    <main class="beli-wrapper">
+        <header class="beli-header">
+            <div class="beli-badge-top">✅ STOK TERVERIFIKASI &amp; ANTI-HACKBACK</div>
+            <h1 class="beli-title">BELI AKUN PUBG MOBILE</h1>
+            <p class="beli-subtitle">
+                Pilih akun sesuai kebutuhan dan budget kamu, cek detailnya, lalu lanjut checkout langsung via WhatsApp admin (<strong>083893900708</strong>).
+            </p>
+        </header>
+
+        <!-- FILTER, CARI & URUTKAN HARGA -->
+        <div class="beli-toolbar">
+            <button type="button" class="filter-btn active" onclick="filterKategori('semua', this)">SEMUA AKUN</button>
+            <button type="button" class="filter-btn" onclick="filterKategori('sultan', this)">SULTAN</button>
+            <button type="button" class="filter-btn" onclick="filterKategori('mid', this)">MID-TIER</button>
+            <button type="button" class="filter-btn" onclick="filterKategori('pelajar', this)">PELAJAR</button>
+
+            <input
+                type="text"
+                id="cariBeli"
+                class="beli-search"
+                placeholder="Cari glacier, fool, RP..."
+                oninput="terapkanFilter()"
+            >
+
+            <select id="urutHarga" class="beli-sort" aria-label="Urutkan harga" onchange="urutkanKartu()">
+                <option value="default">Urutkan: Rekomendasi</option>
+                <option value="murah">Harga: Termurah</option>
+                <option value="mahal">Harga: Termahal</option>
+            </select>
+        </div>
+
+        <!-- DAFTAR AKUN -->
+        <section class="beli-grid" id="daftarBeli">
+            <!-- Akun 1 -->
+            <article class="beli-card" data-kategori="sultan" data-harga="1500000" data-keywords="sultan ace dominator conqueror m416 glacier max x-suit kendaraan single bind 1500000 pb-001">
+                <div class="card-top-meta">
+                    <span class="beli-badge">BEST SELLER</span>
+                    <span class="stok-pill">● READY</span>
+                </div>
+                <h2>Akun Sultan M416 Glacier</h2>
+                <div class="kode-akun">Kode Stok: #PB-001</div>
+                <ul class="beli-list">
+                    <li>• Tier: Ace Dominator</li>
+                    <li>• Senjata Upgrade: M416 Glacier Max</li>
+                    <li>• Skin X-Suit &amp; Kendaraan Mewah</li>
+                    <li>• Login: Single Bind (Aman)</li>
+                </ul>
+                <div class="beli-price-box">
+                    <div class="beli-old-price">Rp 1.750.000</div>
+                    <div class="beli-price">Rp 1.500.000</div>
+                </div>
+                <div class="beli-actions">
+                    <button type="button" class="btn-order" onclick="bukaCheckout('#PB-001 - Akun Sultan M416 Glacier', 'Rp 1.500.000')">BELI SEKARANG</button>
+                    <a href="spek.html" class="btn-detail-spek">Cek Spek</a>
+                </div>
+            </article>
+
+            <!-- Akun 2 -->
+            <article class="beli-card" data-kategori="mid" data-harga="650000" data-keywords="mid-tier crown fool lv.4 mythic email pribadi take over 650000 pb-002">
+                <div class="card-top-meta">
+                    <span class="beli-badge hot">PALING DICARI</span>
+                    <span class="stok-pill">● READY</span>
+                </div>
+                <h2>Akun Mid-Tier Siap Gas</h2>
+                <div class="kode-akun">Kode Stok: #PB-002</div>
+                <ul class="beli-list">
+                    <li>• Tier: Crown I</li>
+                    <li>• Senjata Upgrade: M416 Fool Lv.4</li>
+                    <li>• 40+ Setelan Mythic Keren</li>
+                    <li>• Login: Email Pribadi (Take Over)</li>
+                </ul>
+                <div class="beli-price-box">
+                    <div class="beli-old-price">Rp 750.000</div>
+                    <div class="beli-price">Rp 650.000</div>
+                </div>
+                <div class="beli-actions">
+                    <button type="button" class="btn-order" onclick="bukaCheckout('#PB-002 - Akun Mid-Tier Siap Gas', 'Rp 650.000')">BELI SEKARANG</button>
+                    <a href="spek.html" class="btn-detail-spek">Cek Spek</a>
+                </div>
+            </article>
+
+            <!-- Akun 3 -->
+            <article class="beli-card" data-kategori="pelajar" data-harga="250000" data-keywords="pelajar diamond royal pass rp senjata tas 250000 pb-003">
+                <div class="card-top-meta">
+                    <span class="beli-badge">TERMURAH</span>
+                    <span class="stok-pill">● READY</span>
+                </div>
+                <h2>Akun Pelajar Gacor</h2>
+                <div class="kode-akun">Kode Stok: #PB-003</div>
+                <ul class="beli-list">
+                    <li>• Tier: Diamond II</li>
+                    <li>• Royal Pass Season Aktif</li>
+                    <li>• Skin Senjata &amp; Tas Lengkap</li>
+                    <li>• Login: Bersih Siap Pakai</li>
+                </ul>
+                <div class="beli-price-box">
+                    <div class="beli-old-price">Rp 320.000</div>
+                    <div class="beli-price">Rp 250.000</div>
+                </div>
+                <div class="beli-actions">
+                    <button type="button" class="btn-order" onclick="bukaCheckout('#PB-003 - Akun Pelajar Gacor', 'Rp 250.000')">BELI SEKARANG</button>
+                    <a href="spek.html" class="btn-detail-spek">Cek Spek</a>
+                </div>
+            </article>
+        </section>
+
+        <div id="kosongBeli" class="beli-empty" style="display: none;">
+            Akun dengan kata kunci tersebut tidak ditemukan. Coba ubah filter atau langsung tanya stok terbaru ke admin.
+        </div>
+
+        <!-- METODE PEMBAYARAN & CARA ORDER -->
+        <section class="info-panels">
+            <div class="info-box">
+                <h3>💳 Metode Pembayaran</h3>
+                <div class="payment-tags">
+                    <span class="pay-tag">DANA</span>
+                    <span class="pay-tag">GOPAY</span>
+                    <span class="pay-tag">OVO</span>
+                    <span class="pay-tag">QRIS</span>
+                    <span class="pay-tag">BCA / BRI</span>
+                </div>
+                <p>Nomor rekening / QRIS resmi hanya diberikan lewat WhatsApp admin <strong>083893900708</strong>.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>🛡️ Cara Order Aman</h3>
+                <ul>
+                    <li>1. Klik <strong>Beli Sekarang</strong> pada akun yang dipilih.</li>
+                    <li>2. Konfirmasi ketersediaan stok &amp; minta SS terbaru via WA.</li>
+                    <li>3. Transfer sesuai nominal &amp; terima data akun beserta panduan pengamanan.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- POPUP KONFIRMASI ORDER -->
+    <div id="modalCheckout" class="modal-order" onclick="if(event.target===this) tutupCheckout()">
+        <div class="order-dialog">
+            <button type="button" class="order-close" onclick="tutupCheckout()">&times;</button>
+            <h3>Konfirmasi Pembelian</h3>
+            <div id="ringkasanOrder" class="order-summary"></div>
+
+            <div class="order-field">
+                <label for="namaPembeli">Nama / Panggilan Pembeli</label>
+                <input type="text" id="namaPembeli" placeholder="Contoh: Raka">
+            </div>
+
+            <div class="order-field">
+                <label for="metodeBayar">Pilih Metode Pembayaran</label>
+                <select id="metodeBayar">
+                    <option value="DANA">DANA</option>
+                    <option value="GoPay">GoPay</option>
+                    <option value="OVO">OVO</option>
+                    <option value="QRIS">QRIS</option>
+                    <option value="Transfer Bank (BCA/BRI)">Transfer Bank (BCA/BRI)</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn-kirim-wa" onclick="kirimOrderWa()">LANJUT KE WHATSAPP ADMIN</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="partner-navbar">
+        <a href="index.html">STORE PABJI</a>
+        <a href="https://wa.me/6283893900708" target="_blank" rel="noopener noreferrer">WA: 083893900708</a>
+    </div>
+
+    <script>
+        const WA_ADMIN = "6283893900708";
+        let kategoriAktif = "semua";
+        let produkDipilih = "";
+        let hargaDipilih = "";
+
+        function filterKategori(kategori, tombol) {
+            kategoriAktif = kategori;
+            document.querySelectorAll(".filter-btn").forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+            if (tombol) {
+                tombol.classList.add("active");
+            }
+            terapkanFilter();
+        }
+
+        function terapkanFilter() {
+            const query = document.getElementById("cariBeli").value.trim().toLowerCase();
+            const kartuList = document.querySelectorAll(".beli-card");
+            let tampilCount = 0;
+
+            kartuList.forEach(function (kartu) {
+                const kategori = kartu.getAttribute("data-kategori") || "";
+                const keywords = (kartu.getAttribute("data-keywords") || "").toLowerCase();
+                const cocokKategori = kategoriAktif === "semua" || kategori === kategoriAktif;
+                const cocokCari = !query || keywords.includes(query);
+                const tampil = cocokKategori && cocokCari;
+
+                kartu.classList.toggle("hidden", !tampil);
+                if (tampil) {
+                    tampilCount += 1;
+                }
+            });
+
+            document.getElementById("kosongBeli").style.display = tampilCount === 0 ? "block" : "none";
+        }
+
+        function urutkanKartu() {
+            const mode = document.getElementById("urutHarga").value;
+            const grid = document.getElementById("daftarBeli");
+            const kartuArray = Array.from(grid.querySelectorAll(".beli-card"));
+
+            if (mode === "murah") {
+                kartuArray.sort(function (a, b) {
+                    return Number(a.dataset.harga) - Number(b.dataset.harga);
+                });
+            } else if (mode === "mahal") {
+                kartuArray.sort(function (a, b) {
+                    return Number(b.dataset.harga) - Number(a.dataset.harga);
+                });
+            }
+
+            kartuArray.forEach(function (kartu) {
+                grid.appendChild(kartu);
+            });
+        }
+
+        function bukaCheckout(namaProduk, harga) {
+            produkDipilih = namaProduk;
+            hargaDipilih = harga;
+            document.getElementById("ringkasanOrder").innerHTML =
+                "<strong>" + namaProduk + "</strong><br>Harga: <span style='color:#f2a900;font-weight:bold;'>" + harga + "</span>";
+            document.getElementById("modalCheckout").classList.add("show");
+        }
+
+        function tutupCheckout() {
+            document.getElementById("modalCheckout").classList.remove("show");
+        }
+
+        function kirimOrderWa() {
+            const nama = document.getElementById("namaPembeli").value.trim() || "Calon Pembeli";
+            const metode = document.getElementById("metodeBayar").value;
+            const pesan = [
+                "Halo Admin STORE PABJI, saya mau beli akun:",
+                "• Akun: " + produkDipilih,
+                "• Harga: " + hargaDipilih,
+                "• Nama: " + nama,
+                "• Pembayaran: " + metode,
+                "Apakah stok masih ready?"
+            ].join("\n");
+
+            const url = "https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent(pesan);
+            window.open(url, "_blank", "noopener,noreferrer");
+            tutupCheckout();
+        }
+    </script>
+</body>
+</html>
