@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jual Akun - STORE PABJI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .jual-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 40px 20px 64px;
+        }
+
+        .jual-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .jual-title {
+            color: #f2a900;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .jual-subtitle {
+            color: #c5c6c7;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .jual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .jual-card {
+            background-color: #161b2e;
+            border: 1px solid rgba(242, 169, 0, 0.45);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        }
+
+        .jual-card h2,
+        .jual-card h3 {
+            color: #f2a900;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .jual-list {
+            list-style: none;
+            color: #dce0e8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .jual-list li {
+            margin-bottom: 6px;
+        }
+
+        .harga-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 14px;
+        }
+
+        .harga-row:last-child {
+            border-bottom: none;
+        }
+
+        .harga-nominal {
+            color: #f2a900;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .jual-panels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 22px;
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #f2a900;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            background-color: #0e1322;
+            color: #ffffff;
+            border: 1px solid rgba(242, 169, 0, 0.45);
+            border-radius: 8px;
+            padding: 11px 13px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: #f2a900;
+            box-shadow: 0 0 10px rgba(242, 169, 0, 0.25);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .btn-gold {
+            background-color: #f2a900;
+            color: #0b0c10;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #ffc52c;
+            transform: translateY(-2px);
+        }
+
+        .btn-wa {
+            background-color: #25d366;
+            color: #0b0c10;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-wa:hover {
+            background-color: #34e075;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #f2a900;
+            border: 1px solid #f2a900;
+            border-radius: 8px;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(242, 169, 0, 0.14);
+        }
+
+        .toast-msg {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #34e075;
+            min-height: 20px;
+        }
+
+        .note-box {
+            margin-top: 24px;
+            background-color: rgba(242, 169, 0, 0.08);
+            border-left: 4px solid #f2a900;
+            border-radius: 8px;
+            padding: 14px 18px;
+            color: #dce0e8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="container-navbar">
+        <div class="logo-brand">STORE <span>PABJI</span></div>
+        <ul class="ul-navbar">
+            <li class="li-navbar"><a href="index.html" class="a-navbar">KEMBALI KE HOME</a></li>
+            <li class="li-navbar"><a href="spek.html" class="a-navbar">LIAT SPEK</a></li>
+            <li class="li-navbar"><a href="lepas.html" class="a-navbar">LEPAS AKUN</a></li>
+        </ul>
+    </div>
+
+    <!-- KONTEN JUAL AKUN -->
+    <main class="jual-wrapper">
+        <header class="jual-header">
+            <h1 class="jual-title">JUAL AKUN PUBG</h1>
+            <p class="jual-subtitle">
+                Kirim screenshot profil, status bind, dan spesifikasi ke WhatsApp admin (<strong>083893900708</strong>) untuk estimasi &amp; proses transaksi.
+            </p>
+        </header>
+
+        <!-- ALUR, CHECKLIST & SYARAT -->
+        <section class="jual-grid">
+            <div class="jual-card">
+                <h2>Alur Jual Akun</h2>
+                <ul class="jual-list">
+                    <li>1. Kirim SS profil, bind &amp; spek utama.</li>
+                    <li>2. Admin cek akun &amp; beri estimasi harga.</li>
+                    <li>3. Sepakat harga &amp; masuk jalur rekber/serah terima.</li>
+                    <li>4. Dana cair setelah verifikasi selesai.</li>
+                </ul>
+            </div>
+
+            <div class="jual-card">
+                <h2>Checklist SS &amp; Bind</h2>
+                <ul class="jual-list">
+                    <li>• SS loby/profil + ID karakter jelas.</li>
+                    <li>• Status bind (email, nomor HP, sosmed).</li>
+                    <li>• SS senjata upgrade, X-Suit &amp; kendaraan.</li>
+                    <li>• Catatan jika ada bind nyangkut/riwayat login.</li>
+                </ul>
+            </div>
+
+            <div class="jual-card">
+                <h2>Syarat Akun</h2>
+                <ul class="jual-list">
+                    <li>• Bebas cheat, ban, atau pelanggaran berat.</li>
+                    <li>• Bukan hasil hackback / sengketa.</li>
+                    <li>• Siap ikuti alur pengamanan akun.</li>
+                    <li>• Cantumkan harga buka atau nego realistis.</li>
+                </ul>
+            </div>
+
+            <div class="jual-card">
+                <h2>Estimasi Singkat</h2>
+                <div class="harga-row">
+                    <span>Pelajar / RP</span>
+                    <span class="harga-nominal">Rp 150k – 350k</span>
+                </div>
+                <div class="harga-row">
+                    <span>Mid-Tier / Lv.4</span>
+                    <span class="harga-nominal">Rp 500k – 950k</span>
+                </div>
+                <div class="harga-row">
+                    <span>Sultan / Max</span>
+                    <span class="harga-nominal">Rp 1,2jt – 3jt+</span>
+                </div>
+                <div class="action-row">
+                    <a href="spek.html" class="btn-outline">Lihat Referensi Spek</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MINI FORM & TEMPLATE SETORAN -->
+        <section class="jual-panels">
+            <div class="jual-card">
+                <h3>Buat Format Setoran Otomatis</h3>
+                <div class="form-group">
+                    <label for="inputId">ID / Nickname Akun</label>
+                    <input type="text" id="inputId" class="form-input" placeholder="Contoh: 5123456789 / BangPabji">
+                </div>
+                <div class="form-group">
+                    <label for="selectBind">Login / Bind Utama</label>
+                    <select id="selectBind" class="form-select">
+                        <option value="Email Pribadi (Siap Take Over)">Email Pribadi (Siap Take Over)</option>
+                        <option value="Single Bind Aman">Single Bind Aman</option>
+                        <option value="Sosmed + Email (Ada Catatan)">Sosmed + Email (Ada Catatan)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="inputSpek">Spek Utama</label>
+                    <input type="text" id="inputSpek" class="form-input" placeholder="Contoh: M416 Glacier Lv.4, 35 Mythic, Mobil">
+                </div>
+                <div class="form-group">
+                    <label for="inputHarga">Harga Buka / Nego</label>
+                    <input type="text" id="inputHarga" class="form-input" placeholder="Contoh: Rp 850.000 nego">
+                </div>
+                <div class="form-group">
+                    <label for="inputCatatan">Catatan Bind Nyangkut</label>
+                    <input type="text" id="inputCatatan" class="form-input" placeholder="Contoh: Tidak ada / Bind lama unlink">
+                </div>
+                <div class="action-row">
+                    <button type="button" class="btn-gold" onclick="buatTemplate()">Update Format</button>
+                </div>
+            </div>
+
+            <div class="jual-card">
+                <h3>Template Pesan WhatsApp</h3>
+                <textarea id="outputTemplate" class="form-textarea" aria-label="Template pesan WhatsApp">SETOR AKUN PUBG - STORE PABJI
+• ID / Nickname:
+• Login / Bind: Email Pribadi (Siap Take Over)
+• Spek Utama:
+• Harga Buka / Nego:
+• Catatan Bind Nyangkut:</textarea>
+
+                <div class="action-row">
+                    <button type="button" class="btn-gold" onclick="salinTemplate()">Salin Format Setoran</button>
+                    <a id="linkWa" href="https://wa.me/6283893900708" target="_blank" rel="noopener noreferrer" class="btn-wa">Chat WhatsApp Admin</a>
+                </div>
+                <div id="statusSalin" class="toast-msg"></div>
+            </div>
+        </section>
+
+        <div class="note-box">
+            <strong>Catatan keamanan:</strong> Jangan bagikan kode OTP, password email, atau akses login sebelum kesepakatan dan alur serah terima resmi dikonfirmasi oleh admin.
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <div class="partner-navbar">
+        <a href="index.html">STORE PABJI</a>
+        <a href="https://wa.me/6283893900708" target="_blank" rel="noopener noreferrer">WA: 083893900708</a>
+    </div>
+
+    <script>
+        const WA_NUMBER = "6283893900708";
+
+        function perbaruiLinkWa(teks) {
+            const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(teks);
+            document.getElementById("linkWa").href = url;
+        }
+
+        function buatTemplate() {
+            const idAkun = document.getElementById("inputId").value.trim();
+            const bind = document.getElementById("selectBind").value;
+            const spek = document.getElementById("inputSpek").value.trim();
+            const harga = document.getElementById("inputHarga").value.trim();
+            const catatan = document.getElementById("inputCatatan").value.trim();
+
+            const template = [
+                "SETOR AKUN PUBG - STORE PABJI",
+                "• ID / Nickname: " + idAkun,
+                "• Login / Bind: " + bind,
+                "• Spek Utama: " + spek,
+                "• Harga Buka / Nego: " + harga,
+                "• Catatan Bind Nyangkut: " + catatan
+            ].join("\n");
+
+            const area = document.getElementById("outputTemplate");
+            area.value = template;
+            perbaruiLinkWa(template);
+            document.getElementById("statusSalin").textContent = "Format diperbarui.";
+        }
+
+        function salinTemplate() {
+            const teks = document.getElementById("outputTemplate").value;
+            perbaruiLinkWa(teks);
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(teks).then(function () {
+                    document.getElementById("statusSalin").textContent = "Format berhasil disalin ke clipboard.";
+                }).catch(function () {
+                    salinFallback();
+                });
+            } else {
+                salinFallback();
+            }
+        }
+
+        function salinFallback() {
+            const area = document.getElementById("outputTemplate");
+            area.select();
+            document.execCommand("copy");
+            document.getElementById("statusSalin").textContent = "Format berhasil disalin.";
+        }
+
+        document.getElementById("outputTemplate").addEventListener("input", function (e) {
+            perbaruiLinkWa(e.target.value);
+        });
+
+        perbaruiLinkWa(document.getElementById("outputTemplate").value);
+    </script>
+</body>
+</html>
